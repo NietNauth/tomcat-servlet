@@ -1,0 +1,7 @@
+<c:if test="${not empty errors}">
+    <div class="alert alert-error">
+        <c:forEach items="${errors}" var="err">
+            <div><c:out value="${err}"/></div>
+        </c:forEach>
+    </div>
+</c:if>
