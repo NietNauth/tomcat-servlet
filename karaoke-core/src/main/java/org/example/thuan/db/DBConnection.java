@@ -6,12 +6,13 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
-
+//TODO khong xu ly connection trong thu vien. day xuong web app.
 public class DBConnection {
     private static String url;
     private static String user;
     private static String password;
 
+    //TODO khong su dung khoi static
     static {
         Properties props = new Properties();
         try (InputStream in = DBConnection.class.getClassLoader().getResourceAsStream("db.properties")) {
@@ -27,6 +28,7 @@ public class DBConnection {
         password = props.getProperty("db.password");
     }
 
+    //TODO su dung connection pool. su dung thu vien hikari
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);
     }

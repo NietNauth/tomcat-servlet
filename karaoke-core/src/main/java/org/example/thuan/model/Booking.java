@@ -6,7 +6,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.UUID;
 
+//TODO khong su dung 1 doi tuong controller -> servie -> repo
 public class Booking {
+    // TODO sao lai cho vao dto
     private static final DateTimeFormatter DATE_TEXT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter TIME_TEXT = DateTimeFormatter.ofPattern("HH:mm");
 

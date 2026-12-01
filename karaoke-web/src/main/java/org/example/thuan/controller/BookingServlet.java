@@ -62,6 +62,7 @@ public class BookingServlet extends HttpServlet {
         }
     }
 
+    //TODO ham qua dai. logic day xuong servive  1 hàm khong dai qua 1 man hinh, khong nhan qua 7 tham so.
     private void save(HttpServletRequest req, HttpServletResponse resp, boolean editing)
             throws ServletException, IOException, SQLException {
         String code = req.getParameter("code").trim().toUpperCase();

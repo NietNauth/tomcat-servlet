@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-
+//TODO xem lai viec su dụng session, và attribute trong request cung nhu session, cung nhu cac lenh chuyen trang.
 public class RoomServlet extends HttpServlet {
     private final RoomService roomService = new RoomServiceImpl();
 

@@ -14,12 +14,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+//TODO khong truy van truc tiep db tu service
+//TODO tao them tang repo
 public class BookingServiceImpl implements BookingService {
     private static final String OCCUPY_ROOM = "UPDATE room SET occupied = TRUE WHERE code = ? AND occupied = FALSE";
     private static final String RELEASE_ROOM = "UPDATE room SET occupied = FALSE WHERE code = ?";
 
     @Override
-    public List<Booking> findAll() throws SQLException {
+    public List<Booking> findAll() throws SQLException { //TODO khong co paging
         List<Booking> list = new ArrayList<>();
         String sql = "SELECT * FROM booking ORDER BY date, time";
         try (Connection conn = DBConnection.getConnection();
@@ -33,7 +35,7 @@ public class BookingServiceImpl implements BookingService {
     }
 
     @Override
-    public Booking findByCode(String code) throws SQLException {
+    public Booking findByCode(String code) throws SQLException { //TODO sao ko co optional
         String sql = "SELECT * FROM booking WHERE code = ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -51,7 +53,7 @@ public class BookingServiceImpl implements BookingService {
     public boolean insert(Booking b) throws SQLException {
         String sql = "INSERT INTO booking (id, code, room_code, customer_code, date, time) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = DBConnection.getConnection()) {
-            conn.setAutoCommit(false);
+            conn.setAutoCommit(false); //TODO cai nay khong can thiet voi sql don
             try {
                 if (!runUpdate(conn, OCCUPY_ROOM, b.getRoomCode())) {
                     conn.rollback();
