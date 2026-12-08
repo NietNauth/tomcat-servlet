@@ -1,123 +1,105 @@
 package org.example.thuan.controller;
 
 import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.example.thuan.config.AppContextListener;
+import org.example.thuan.dto.RoomForm;
+import org.example.thuan.exception.ValidationException;
 import org.example.thuan.service.RoomService;
-import org.example.thuan.service.impl.RoomServiceImpl;
-import org.example.thuan.model.Room;
 
 import java.io.IOException;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-//TODO xem lai viec su dụng session, và attribute trong request cung nhu session, cung nhu cac lenh chuyen trang.
-public class RoomServlet extends HttpServlet {
-    private final RoomService roomService = new RoomServiceImpl();
+import java.util.Optional;
+
+public class RoomServlet extends BaseServlet {
+    private RoomService roomService;
+
+    @Override
+    public void init() {
+        roomService = getBean(AppContextListener.ROOM_SERVICE, RoomService.class);
+    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String action = req.getParameter("action");
-        try {
-            if ("new".equals(action)) {
-                showForm(req, resp, new Room(), false, new ArrayList<>());
-            } else if ("edit".equals(action)) {
-                Room room = roomService.findByCode(req.getParameter("code"));
-                if (room == null) {
-                    req.getSession().setAttribute("error", "Không tìm thấy phòng");
-                    resp.sendRedirect(req.getContextPath() + "/rooms");
-                    return;
-                }
-                showForm(req, resp, room, true, new ArrayList<>());
-            } else {
-                boolean onlyAvailable = "available".equals(req.getParameter("filter"));
-                req.setAttribute("rooms", onlyAvailable ? roomService.findAvailable() : roomService.findAll());
-                req.setAttribute("filter", onlyAvailable ? "available" : "all");
-                req.getRequestDispatcher("/WEB-INF/views/rooms/list.jsp").forward(req, resp);
-            }
-        } catch (SQLException e) {
-            throw new ServletException(e);
+        String action = param(req, "action");
+        if ("new".equals(action)) {
+            showForm(req, resp, new RoomForm(), false);
+        } else if ("edit".equals(action)) {
+            showEditForm(req, resp);
+        } else {
+            showList(req, resp);
         }
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String action = req.getParameter("action");
-        try {
-            if ("delete".equals(action)) {
-                delete(req, resp);
-            } else {
-                save(req, resp, "update".equals(action));
-            }
-        } catch (SQLException e) {
-            throw new ServletException(e);
+        String action = param(req, "action");
+        if ("delete".equals(action)) {
+            delete(req, resp);
+        } else {
+            save(req, resp, "update".equals(action));
         }
+    }
+
+    private void showList(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        boolean onlyAvailable = "available".equals(param(req, "filter"));
+        req.setAttribute("roomPage", roomService.findPage(pageRequest(req), onlyAvailable));
+        req.setAttribute("filter", onlyAvailable ? "available" : "all");
+        render(req, resp, "rooms/list");
+    }
+
+    private void showEditForm(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        String code = param(req, "code");
+        Optional<RoomForm> form = roomService.findForm(code);
+        if (form.isEmpty()) {
+            flashError(req, "Không tìm thấy phòng " + code);
+            redirect(req, resp, "/rooms");
+            return;
+        }
+        showForm(req, resp, form.get(), true);
     }
 
     private void save(HttpServletRequest req, HttpServletResponse resp, boolean editing)
-            throws ServletException, IOException, SQLException {
-        String code = req.getParameter("code").trim().toUpperCase();
-        String name = req.getParameter("name").trim();
-        String priceText = req.getParameter("price").trim();
-
-        Room room = new Room();
-        room.setCode(code);
-        room.setName(name);
-
-        List<String> errors = new ArrayList<>();
-        if (!code.matches("P\\d{3}")) {
-            errors.add("Mã phòng phải có dạng P + 3 chữ số (VD: P101)");
-        } else if (!editing && roomService.findByCode(code) != null) {
-            errors.add("Mã phòng " + code + " đã tồn tại");
-        }
-        if (name.isEmpty()) {
-            errors.add("Tên phòng không được để trống");
-        }
+            throws ServletException, IOException {
+        RoomForm form = readForm(req);
         try {
-            room.setPrice(Long.parseLong(priceText));
-            if (room.getPrice() <= 0) {
-                errors.add("Giá phòng phải lớn hơn 0");
+            if (editing) {
+                roomService.update(form);
+            } else {
+                roomService.create(form);
             }
-        } catch (NumberFormatException e) {
-            errors.add("Giá phòng phải là số");
-        }
-
-        if (!errors.isEmpty()) {
-            showForm(req, resp, room, editing, errors);
+        } catch (ValidationException e) {
+            req.setAttribute("errors", e.getErrors());
+            showForm(req, resp, form, editing);
             return;
         }
-
-        if (editing) {
-            roomService.update(room);
-            req.getSession().setAttribute("message", "Đã cập nhật phòng " + code);
-        } else {
-            Room newRoom = new Room(code, name, room.getPrice());
-            roomService.insert(newRoom);
-            req.getSession().setAttribute("message", "Đã thêm phòng " + code);
-        }
-        resp.sendRedirect(req.getContextPath() + "/rooms");
+        flashMessage(req, (editing ? "Đã cập nhật phòng " : "Đã thêm phòng ") + form.getCode());
+        redirect(req, resp, "/rooms");
     }
 
-    private void delete(HttpServletRequest req, HttpServletResponse resp) throws IOException, SQLException {
-        String code = req.getParameter("code");
-        Room room = roomService.findByCode(code);
-        if (room == null) {
-            req.getSession().setAttribute("error", "Không tìm thấy phòng " + code);
-        } else if (room.isOccupied()) {
-            req.getSession().setAttribute("error", "Phòng " + code + " đang có khách, không thể xóa");
-        } else {
+    private void delete(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String code = param(req, "code");
+        try {
             roomService.delete(code);
-            req.getSession().setAttribute("message", "Đã xóa phòng " + code);
+            flashMessage(req, "Đã xóa phòng " + code);
+        } catch (ValidationException e) {
+            flashError(req, e.getMessage());
         }
-        resp.sendRedirect(req.getContextPath() + "/rooms");
+        redirect(req, resp, "/rooms");
     }
 
-    private void showForm(HttpServletRequest req, HttpServletResponse resp, Room room, boolean editing,
-                          List<String> errors) throws ServletException, IOException {
-        req.setAttribute("room", room);
+    private RoomForm readForm(HttpServletRequest req) {
+        RoomForm form = new RoomForm();
+        form.setCode(param(req, "code"));
+        form.setName(param(req, "name"));
+        form.setPrice(param(req, "price"));
+        return form;
+    }
+
+    private void showForm(HttpServletRequest req, HttpServletResponse resp, RoomForm form, boolean editing)
+            throws ServletException, IOException {
+        req.setAttribute("room", form);
         req.setAttribute("editing", editing);
-        req.setAttribute("errors", errors);
-        req.getRequestDispatcher("/WEB-INF/views/rooms/form.jsp").forward(req, resp);
+        render(req, resp, "rooms/form");
     }
 }

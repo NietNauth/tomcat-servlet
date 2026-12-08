@@ -9,7 +9,7 @@
 </div>
 
 <c:choose>
-    <c:when test="${empty bookings}">
+    <c:when test="${empty bookingPage.content}">
         <p class="empty">Chưa có đơn đặt phòng nào.</p>
     </c:when>
     <c:otherwise>
@@ -27,12 +27,12 @@
                 </tr>
                 </thead>
                 <tbody>
-                <c:forEach items="${bookings}" var="b" varStatus="s">
+                <c:forEach items="${bookingPage.content}" var="b" varStatus="s">
                     <tr>
-                        <td>${s.count}</td>
+                        <td>${bookingPage.offset + s.count}</td>
                         <td class="mono">${b.code}</td>
                         <td class="mono">${b.roomCode}</td>
-                        <td class="mono"><c:out value="${b.customerCode}"/></td>
+                        <td><c:out value="${b.customerName}"/></td>
                         <td>${b.dateText}</td>
                         <td>${b.timeText}</td>
                         <td class="actions">
@@ -49,6 +49,9 @@
                 </tbody>
             </table>
         </div>
+        <c:set var="pager" value="${bookingPage}"/>
+        <c:set var="pageUrl" value="${ctx}/bookings?"/>
+        <%@ include file="/WEB-INF/views/common/pagination.jspf" %>
     </c:otherwise>
 </c:choose>
 

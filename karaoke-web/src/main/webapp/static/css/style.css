@@ -242,3 +242,7 @@ input[readonly] { background: var(--bg); color: var(--muted); }
 .error-code { font-size: 72px; font-weight: 800; color: var(--primary); line-height: 1; margin-bottom: 8px; }
 .error-page h1 { margin-bottom: 8px; }
 .error-page p { margin-bottom: 24px; }
+
+.pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
+.pagination .disabled { opacity: .45; pointer-events: none; }
+.page-info { color: var(--muted); font-size: 14px; }

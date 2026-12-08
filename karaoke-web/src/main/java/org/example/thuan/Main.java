@@ -14,14 +14,14 @@ public class Main {
 
         File webapp = new File("karaoke-web/target/webapp");
         if (!webapp.exists()) {
-            webapp = new File("target/webapp");
+            webapp = new File("webapp");
         }
 
         tomcat.addWebapp("", webapp.getAbsolutePath());
 
         tomcat.start();
 
-        System.out.println("Server started");
+        System.out.println("Server started at http://localhost:8080");
 
         tomcat.getServer().await();
     }

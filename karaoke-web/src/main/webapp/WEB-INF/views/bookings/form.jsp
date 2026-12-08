@@ -12,7 +12,14 @@
 
     <div class="field">
         <label for="code">Mã hóa đơn</label>
-        <input id="code" name="code" value="<c:out value="${booking.code}"/>" placeholder="VD: HD001" ${editing ? 'readonly' : ''}>
+        <c:choose>
+            <c:when test="${editing}">
+                <input id="code" name="code" value="<c:out value="${booking.code}"/>" readonly>
+            </c:when>
+            <c:otherwise>
+                <input id="code" value="Tự động tạo khi lưu" disabled>
+            </c:otherwise>
+        </c:choose>
     </div>
 
     <div class="field">
@@ -29,8 +36,8 @@
     </div>
 
     <div class="field">
-        <label for="customerCode">Mã khách hàng</label>
-        <input id="customerCode" name="customerCode" value="<c:out value="${booking.customerCode}"/>" placeholder="VD: KH001">
+        <label for="customerName">Tên khách hàng</label>
+        <input id="customerName" name="customerName" value="<c:out value="${booking.customerName}"/>" placeholder="VD: Nguyễn Văn An" maxlength="100">
     </div>
 
     <div class="field-row">

@@ -1,0 +1,21 @@
+<c:if test="${pager.totalPages > 1}">
+    <nav class="pagination">
+        <c:choose>
+            <c:when test="${pager.first}">
+                <span class="btn btn-sm disabled">‹ Trước</span>
+            </c:when>
+            <c:otherwise>
+                <a class="btn btn-sm" href="${pageUrl}page=${pager.page - 1}">‹ Trước</a>
+            </c:otherwise>
+        </c:choose>
+        <span class="page-info">Trang ${pager.page} / ${pager.totalPages} · ${pager.totalElements} mục</span>
+        <c:choose>
+            <c:when test="${pager.last}">
+                <span class="btn btn-sm disabled">Sau ›</span>
+            </c:when>
+            <c:otherwise>
+                <a class="btn btn-sm" href="${pageUrl}page=${pager.page + 1}">Sau ›</a>
+            </c:otherwise>
+        </c:choose>
+    </nav>
+</c:if>

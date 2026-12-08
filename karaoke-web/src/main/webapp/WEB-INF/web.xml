@@ -10,6 +10,10 @@
     <request-character-encoding>UTF-8</request-character-encoding>
     <response-character-encoding>UTF-8</response-character-encoding>
 
+    <listener>
+        <listener-class>org.example.thuan.config.AppContextListener</listener-class>
+    </listener>
+
     <servlet>
         <servlet-name>HomeServlet</servlet-name>
         <servlet-class>org.example.thuan.controller.HomeServlet</servlet-class>
@@ -38,9 +42,22 @@
     </servlet-mapping>
 
     <servlet>
-        <servlet-name>HelloServlet</servlet-name>
-        <servlet-class>org.example.thuan.HelloServlet</servlet-class>
+        <servlet-name>MenuItemServlet</servlet-name>
+        <servlet-class>org.example.thuan.controller.MenuItemServlet</servlet-class>
     </servlet>
+    <servlet-mapping>
+        <servlet-name>MenuItemServlet</servlet-name>
+        <url-pattern>/menu</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>EmployeeServlet</servlet-name>
+        <servlet-class>org.example.thuan.controller.EmployeeServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EmployeeServlet</servlet-name>
+        <url-pattern>/employees</url-pattern>
+    </servlet-mapping>
 
     <jsp-config>
         <jsp-property-group>

@@ -41,3 +41,6 @@ src/main/resources/db.properties
 
 ### Maven Shade ###
 dependency-reduced-pom.xml
+
+### Logs ###
+logs/

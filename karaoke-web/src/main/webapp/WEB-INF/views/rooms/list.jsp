@@ -14,7 +14,7 @@
 </div>
 
 <c:choose>
-    <c:when test="${empty rooms}">
+    <c:when test="${empty roomPage.content}">
         <p class="empty">${filter == 'available' ? 'Không có phòng nào trống.' : 'Chưa có phòng nào.'}</p>
     </c:when>
     <c:otherwise>
@@ -31,9 +31,9 @@
                 </tr>
                 </thead>
                 <tbody>
-                <c:forEach items="${rooms}" var="room" varStatus="s">
+                <c:forEach items="${roomPage.content}" var="room" varStatus="s">
                     <tr>
-                        <td>${s.count}</td>
+                        <td>${roomPage.offset + s.count}</td>
                         <td class="mono">${room.code}</td>
                         <td><c:out value="${room.name}"/></td>
                         <td class="num"><fmt:formatNumber value="${room.price}" pattern="#,##0"/> đ</td>
@@ -56,6 +56,9 @@
                 </tbody>
             </table>
         </div>
+        <c:set var="pager" value="${roomPage}"/>
+        <c:set var="pageUrl" value="${ctx}/rooms?filter=${filter}&"/>
+        <%@ include file="/WEB-INF/views/common/pagination.jspf" %>
     </c:otherwise>
 </c:choose>
 
