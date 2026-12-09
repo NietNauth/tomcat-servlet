@@ -1,4 +1,4 @@
-db.url=jdbc:mysql://localhost:3307/karaoke_db
-db.user=root
-db.password=
-db.pool.size=10
+jdbcUrl=jdbc:mysql://localhost:3307/karaoke_db
+username=root
+password=
+maximumPoolSize=10

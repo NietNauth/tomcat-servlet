@@ -1,19 +1,33 @@
-INSERT IGNORE INTO room (id, code, name, price, occupied) VALUES
-    (UUID(), 'P101', 'Phòng Thường 1', 120000, FALSE),
-    (UUID(), 'P102', 'Phòng Thường 2', 120000, TRUE),
-    (UUID(), 'P201', 'Phòng VIP 1',    250000, TRUE),
-    (UUID(), 'P202', 'Phòng VIP 2',    250000, FALSE),
-    (UUID(), 'P301', 'Phòng Party',    400000, FALSE);
-
-INSERT IGNORE INTO booking (id, code, room_code, customer_name, date, time) VALUES
-    (UUID(), 'HD001', 'P201', 'Nguyễn Văn An', CURDATE(), '19:30:00'),
-    (UUID(), 'HD002', 'P102', 'Trần Thị Bình', CURDATE(), '20:00:00');
-
-INSERT IGNORE INTO menu_item(id, code, name, price) VALUES
-    (UUID(), 'MN001', 'Bia SaiGon', 15000),
-    (UUID(), 'MN002', 'Bia 333', 18000);
-
 INSERT IGNORE INTO employee(id, code, name, phone, position, salary) VALUES
     (UUID(), 'NV001', 'Nhân viên 1', '0123456789', 'Quản lý', 1000000),
-    (UUID(), 'NV002', 'Nhân viên 2', '0123456789', 'Phục vụ', 1000000);
-    
+    (UUID(), 'NV002', 'Nhân viên 2', '0123456789', 'Phục vụ', 1000000),
+    (UUID(), 'NV003', 'Nguyễn Văn An', '0912345678', 'Phục vụ', 6000000),
+    (UUID(), 'NV004', 'Trần Thị Bình', '0912450407', 'Thu ngân', 7500000),
+    (UUID(), 'NV005', 'Lê Văn Cường', '0912555136', 'Bảo vệ', 7500000),
+    (UUID(), 'NV006', 'Phạm Thị Dung', '0912659865', 'Pha chế', 7500000),
+    (UUID(), 'NV007', 'Hoàng Văn Đức', '0912764594', 'Kỹ thuật âm thanh', 8500000),
+    (UUID(), 'NV008', 'Vũ Thị Hà', '0912869323', 'Phục vụ', 7000000),
+    (UUID(), 'NV009', 'Đặng Văn Hải', '0912974052', 'Phục vụ', 6000000),
+    (UUID(), 'NV010', 'Bùi Thị Hoa', '0913078781', 'Thu ngân', 7500000),
+    (UUID(), 'NV011', 'Đỗ Văn Hùng', '0913183510', 'Bảo vệ', 7500000),
+    (UUID(), 'NV012', 'Hồ Thị Lan', '0913288239', 'Pha chế', 7500000),
+    (UUID(), 'NV013', 'Ngô Văn Long', '0913392968', 'Kỹ thuật âm thanh', 8500000),
+    (UUID(), 'NV014', 'Dương Thị Mai', '0913497697', 'Phục vụ', 7000000),
+    (UUID(), 'NV015', 'Lý Văn Minh', '0913602426', 'Phục vụ', 6000000),
+    (UUID(), 'NV016', 'Nguyễn Thị Ngọc', '0913707155', 'Thu ngân', 7500000),
+    (UUID(), 'NV017', 'Trần Văn Phúc', '0913811884', 'Bảo vệ', 7500000),
+    (UUID(), 'NV018', 'Lê Thị Quỳnh', '0913916613', 'Pha chế', 7500000),
+    (UUID(), 'NV019', 'Phạm Văn Sơn', '0914021342', 'Kỹ thuật âm thanh', 8500000),
+    (UUID(), 'NV020', 'Hoàng Thị Thảo', '0914126071', 'Phục vụ', 7000000),
+    (UUID(), 'NV021', 'Vũ Văn Thắng', '0914230800', 'Phục vụ', 6000000),
+    (UUID(), 'NV022', 'Đặng Thị Thu', '0914335529', 'Thu ngân', 7500000),
+    (UUID(), 'NV023', 'Bùi Văn Tiến', '0914440258', 'Bảo vệ', 7500000),
+    (UUID(), 'NV024', 'Đỗ Thị Trang', '0914544987', 'Pha chế', 7500000),
+    (UUID(), 'NV025', 'Hồ Văn Trung', '0914649716', 'Kỹ thuật âm thanh', 8500000),
+    (UUID(), 'NV026', 'Ngô Thị Uyên', '0914754445', 'Phục vụ', 7000000),
+    (UUID(), 'NV027', 'Dương Văn Việt', '0914859174', 'Phục vụ', 6000000),
+    (UUID(), 'NV028', 'Lý Thị Xuân', '0914963903', 'Thu ngân', 7500000),
+    (UUID(), 'NV029', 'Nguyễn Văn Yên', '0915068632', 'Bảo vệ', 7500000),
+    (UUID(), 'NV030', 'Trần Thị Yến', '0915173361', 'Pha chế', 7500000),
+    (UUID(), 'NV031', 'Lê Văn Khoa', '0915278090', 'Kỹ thuật âm thanh', 8500000),
+    (UUID(), 'NV032', 'Phạm Thị Linh', '0915382819', 'Phục vụ', 7000000);

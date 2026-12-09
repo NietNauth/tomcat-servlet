@@ -1,58 +1,61 @@
 package org.example.thuan.repository.impl;
 
 import org.example.thuan.entity.Employee;
-import org.example.thuan.jdbc.JdbcTemplate;
-import org.example.thuan.jdbc.RowMapper;
 import org.example.thuan.paging.Page;
 import org.example.thuan.paging.PageRequest;
 import org.example.thuan.repository.EmployeeRepository;
 
-import java.util.Optional;
+import javax.sql.DataSource;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public class EmployeeRepositoryImpl implements EmployeeRepository {
-    private static final RowMapper<Employee> EMPLOYEE_ROW_MAPPER =  rs -> new Employee(
-            UUID.fromString(rs.getString("id")),
-            rs.getString("code"),
-            rs.getString("name"),
-            rs.getString("phone"),
-            rs.getString("position"),
-            rs.getLong("salary"));
+    private static final String FIND_PAGE = "SELECT * FROM employee ORDER BY code LIMIT ? OFFSET ?";
+    private static final String COUNT = "SELECT COUNT(*) FROM employee";
 
-    private final JdbcTemplate jdbc;
+    private final DataSource dataSource;
 
-    public EmployeeRepositoryImpl(JdbcTemplate jdbc) {
-        this.jdbc = jdbc;
+    public EmployeeRepositoryImpl(DataSource dataSource) {
+        this.dataSource = dataSource;
     }
 
     @Override
-    public Page<Employee> findPage(PageRequest pageRequest) {
-        return jdbc.queryPage(
-                "SELECT * FROM employee ORDER BY code",
-                "SELECT COUNT(*) FROM employee",
-                EMPLOYEE_ROW_MAPPER, pageRequest
-        );
+    public Page<Employee> findPage(PageRequest pageRequest) throws SQLException {
+        try (Connection conn = dataSource.getConnection()) {
+            List<Employee> employees = new ArrayList<>();
+            try (PreparedStatement ps = conn.prepareStatement(FIND_PAGE)) {
+                ps.setInt(1, pageRequest.getSize());
+                ps.setInt(2, pageRequest.getOffset());
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        employees.add(mapRow(rs));
+                    }
+                }
+            }
+            return new Page<>(employees, pageRequest, count(conn));
+        }
     }
 
-    @Override
-    public Optional<Employee> findByCode(String code) {
-        return jdbc.queryOne("SELECT * FROM employee WHERE code = ?", EMPLOYEE_ROW_MAPPER, code);
+    private long count(Connection conn) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(COUNT);
+             ResultSet rs = ps.executeQuery()) {
+            rs.next();
+            return rs.getLong(1);
+        }
     }
 
-    @Override
-    public void insert(Employee employee) {
-        jdbc.update("INSERT INTO employee (id, code, name, phone, position, salary) VALUES (?, ?, ?, ?, ?, ?)",
-                employee.getId().toString(), employee.getCode(), employee.getName(), employee.getPhone(), employee.getPosition(), employee.getSalary());
-    }
-
-    @Override
-    public void update(Employee employee) {
-        jdbc.update("UPDATE employee SET name = ?, phone = ?, position = ?, salary = ? WHERE code = ?",
-                employee.getName(), employee.getPhone(), employee.getPosition(), employee.getSalary(), employee.getCode());
-    }
-
-    @Override
-    public void delete(String code) {
-        jdbc.update("DELETE FROM employee WHERE code = ?", code);
+    private Employee mapRow(ResultSet rs) throws SQLException {
+        return new Employee(
+                UUID.fromString(rs.getString("id")),
+                rs.getString("code"),
+                rs.getString("name"),
+                rs.getString("phone"),
+                rs.getString("position"),
+                rs.getLong("salary"));
     }
 }

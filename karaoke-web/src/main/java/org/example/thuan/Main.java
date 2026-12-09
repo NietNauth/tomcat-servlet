@@ -1,5 +1,7 @@
 package org.example.thuan;
 
+import org.apache.catalina.Context;
+import org.apache.catalina.servlets.DefaultServlet;
 import org.apache.catalina.startup.Tomcat;
 
 import java.io.File;
@@ -17,7 +19,11 @@ public class Main {
             webapp = new File("webapp");
         }
 
-        tomcat.addWebapp("", webapp.getAbsolutePath());
+        tomcat.setAddDefaultWebXmlToWebapp(false);
+        Context context = tomcat.addWebapp("", webapp.getAbsolutePath());
+        Tomcat.addServlet(context, "default", new DefaultServlet());
+        context.addServletMappingDecoded("/", "default");
+        Tomcat.addDefaultMimeTypeMappings(context);
 
         tomcat.start();
 
