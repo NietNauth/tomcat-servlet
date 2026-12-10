@@ -9,4 +9,10 @@ import java.sql.SQLException;
 public interface EmployeeRepository {
 
     Page<Employee> findPage(PageRequest pageRequest) throws SQLException;
+
+    void insert(Employee employee) throws SQLException;
+
+    boolean update(Employee employee) throws SQLException;
+
+    boolean delete(String code) throws SQLException;
 }

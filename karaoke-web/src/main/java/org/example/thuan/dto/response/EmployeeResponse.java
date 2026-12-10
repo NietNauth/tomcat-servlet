@@ -1,13 +1,13 @@
-package org.example.thuan.dto;
+package org.example.thuan.dto.response;
 
-public class EmployeeDTO {
+public class EmployeeResponse {
     private final String code;
     private final String name;
     private final String phone;
     private final String position;
     private final Long salary;
 
-    public EmployeeDTO(String code, String name, String phone, String position, Long salary) {
+    public EmployeeResponse(String code, String name, String phone, String position, Long salary) {
         this.code = code;
         this.name = name;
         this.phone = phone;
