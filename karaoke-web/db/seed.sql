@@ -31,3 +31,5 @@ INSERT IGNORE INTO employee(id, code, name, phone, position, salary) VALUES
     (UUID(), 'NV030', 'Trần Thị Yến', '0915173361', 'Pha chế', 7500000),
     (UUID(), 'NV031', 'Lê Văn Khoa', '0915278090', 'Kỹ thuật âm thanh', 8500000),
     (UUID(), 'NV032', 'Phạm Thị Linh', '0915382819', 'Phục vụ', 7000000);
+INSERT IGNORE INTO account (id, username, password, full_name)
+VALUES (UUID(), 'admin', '$2a$10$HXkwZeRLXnz.CewLqb8PQuL7jtyOWgzHfe7CVraN2udcLKzI7fl66', 'Quản trị viên');

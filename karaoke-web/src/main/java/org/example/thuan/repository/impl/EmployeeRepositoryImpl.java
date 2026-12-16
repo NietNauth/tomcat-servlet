@@ -1,5 +1,6 @@
 package org.example.thuan.repository.impl;
 
+import org.example.thuan.config.DataSourceConfig;
 import org.example.thuan.entity.Employee;
 import org.example.thuan.paging.Page;
 import org.example.thuan.paging.PageRequest;
@@ -20,11 +21,12 @@ public class EmployeeRepositoryImpl implements EmployeeRepository {
     private static final String INSERT = "INSERT INTO employee (id, code, name, phone, position, salary) VALUES (?, ?, ?, ?, ?, ?)";
     private static final String UPDATE = "UPDATE employee SET name = ?, phone = ?, position = ?, salary = ? WHERE code = ?";
     private static final String DELETE = "DELETE FROM employee WHERE code = ?";
+    private static final String FIND_BY_CODE = "SELECT * FROM employee WHERE code = ?";
 
     private final DataSource dataSource;
 
-    public EmployeeRepositoryImpl(DataSource dataSource) {
-        this.dataSource = dataSource;
+    public EmployeeRepositoryImpl() {
+        this.dataSource = DataSourceConfig.getDataSource();
     }
 
     @Override
@@ -95,6 +97,20 @@ public class EmployeeRepositoryImpl implements EmployeeRepository {
                 PreparedStatement ps = conn.prepareStatement(DELETE)) {
             ps.setString(1, code);
             return ps.executeUpdate() > 0;
+        }
+    }
+
+    @Override
+    public Employee findByCode(String code) throws SQLException {
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement ps = conn.prepareStatement(FIND_BY_CODE)) {
+            ps.setString(1, code);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapRow(rs);
+                }
+                return null;
+            }
         }
     }
 }

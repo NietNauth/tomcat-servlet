@@ -2,6 +2,7 @@ package org.example.thuan.service.impl;
 
 import org.example.thuan.dto.request.EmployeeRequest;
 import org.example.thuan.dto.response.EmployeeResponse;
+import org.example.thuan.entity.Employee;
 import org.example.thuan.mapper.EmployeeMapper;
 import org.example.thuan.paging.Page;
 import org.example.thuan.paging.PageRequest;
@@ -53,8 +54,20 @@ public class EmployeeServiceImpl implements EmployeeService {
         }
     }
 
-    private Boolean isBlank(String value) {
+    private boolean isBlank(String value) {
         return value == null || value.isBlank();
+    }
+
+    @Override
+    public EmployeeResponse findByCode(String code) throws SQLException {
+        if (isBlank(code)) {
+            throw new IllegalArgumentException("Vui lòng nhập mã nhân viên");
+        }
+        Employee employee = employeeRepository.findByCode(code.trim());
+        if (employee == null) {
+            throw new IllegalArgumentException("Không tìm thấy nhân viên với mã: " + code);
+        }
+        return EmployeeMapper.toResponse(employee);
     }
 
 }

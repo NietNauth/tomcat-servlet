@@ -73,4 +73,29 @@
     </form>
 </dialog>
 
+<dialog id="detail-dialog" class="dialog">
+    <div class="form">
+        <h2>Chi tiết nhân viên</h2>
+        <p id="detail-loading" class="muted">Đang tải...</p>
+        <div id="detail-body" hidden>
+            <dl class="detail-list">
+                <dt>Mã</dt>
+                <dd id="detail-code" class="mono"></dd>
+                <dt>Họ tên</dt>
+                <dd id="detail-name"></dd>
+                <dt>Số điện thoại</dt>
+                <dd id="detail-phone"></dd>
+                <dt>Chức vụ</dt>
+                <dd id="detail-position"></dd>
+                <dt>Lương</dt>
+                <dd id="detail-salary"></dd>
+            </dl>
+        </div>
+        <div id="detail-error" class="alert alert-error" hidden></div>
+        <div class="form-actions">
+            <button type="button" id="close-detail" class="btn">Đóng</button>
+        </div>
+    </div>
+</dialog>
+
 <script src="static/js/employees.js"></script>

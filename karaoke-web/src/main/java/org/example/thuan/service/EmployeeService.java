@@ -17,4 +17,6 @@ public interface EmployeeService {
 
     void delete(String code) throws SQLException;
 
+    EmployeeResponse findByCode(String code) throws SQLException;
+
 }

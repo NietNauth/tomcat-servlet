@@ -4,24 +4,26 @@ import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.example.thuan.constant.AppConstants;
 
-import javax.sql.DataSource;
-
 public final class DataSourceConfig {
-    private static HikariDataSource dataSource;
+    private static final HikariDataSource DATA_SOURCE;
 
     private DataSourceConfig() {
     }
 
-    public static synchronized DataSource getDataSource() {
-        if (dataSource == null) {
-            dataSource = new HikariDataSource(new HikariConfig(AppConstants.DB_CONFIG_FILE));
+    static {
+        try {
+            DATA_SOURCE = new HikariDataSource(new HikariConfig(AppConstants.DB_CONFIG_FILE));
+        } catch (Exception e) {
+            throw new RuntimeException("Không tạo được kết nối DB", e);
         }
-        return dataSource;
     }
 
-    public static synchronized void close() {
-        if (dataSource != null) {
-            dataSource.close();
-        }
+    public static void close() {
+        DATA_SOURCE.close();
     }
+
+    public static HikariDataSource getDataSource() {
+        return DATA_SOURCE;
+    }
+
 }

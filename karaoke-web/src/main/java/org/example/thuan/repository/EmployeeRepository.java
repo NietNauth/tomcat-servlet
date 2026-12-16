@@ -15,4 +15,6 @@ public interface EmployeeRepository {
     boolean update(Employee employee) throws SQLException;
 
     boolean delete(String code) throws SQLException;
+
+    Employee findByCode(String code) throws SQLException;
 }

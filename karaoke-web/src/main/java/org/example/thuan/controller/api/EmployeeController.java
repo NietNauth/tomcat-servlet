@@ -5,15 +5,13 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
+import org.example.thuan.config.BeanConfig;
 import org.example.thuan.config.DataSourceConfig;
 import org.example.thuan.constant.AppConstants;
 import org.example.thuan.dto.request.EmployeeRequest;
-import org.example.thuan.dto.response.EmployeeResponse;
-import org.example.thuan.paging.Page;
 import org.example.thuan.paging.PageRequest;
-import org.example.thuan.repository.impl.EmployeeRepositoryImpl;
 import org.example.thuan.service.EmployeeService;
-import org.example.thuan.service.impl.EmployeeServiceImpl;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -24,20 +22,27 @@ public class EmployeeController extends HttpServlet {
     private final EmployeeService employeeService;
 
     public EmployeeController() {
-        employeeService = new EmployeeServiceImpl(new EmployeeRepositoryImpl(DataSourceConfig.getDataSource()));
+        employeeService = BeanConfig.getEmployeeService();
     }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        Page<EmployeeResponse> page;
+        String code = req.getParameter("code");
         try {
-            page = employeeService.findPage(PageRequest.of(readPage(req), AppConstants.PAGE_SIZE));
+            Object data;
+            if (code != null) {
+                data = employeeService.findByCode(code);
+            } else {
+                data = employeeService.findPage(PageRequest.of(readPage(req), AppConstants.PAGE_SIZE));
+            }
+            resp.setContentType(AppConstants.JSON_CONTENT_TYPE);
+            resp.setCharacterEncoding(AppConstants.UTF_8);
+            objectMapper.writeValue(resp.getWriter(), data);
+        } catch (IllegalArgumentException e) {
+            writeError(resp, HttpServletResponse.SC_BAD_REQUEST, e.getMessage());
         } catch (SQLException e) {
             throw new ServletException(e);
         }
-        resp.setContentType(AppConstants.JSON_CONTENT_TYPE);
-        resp.setCharacterEncoding(AppConstants.UTF_8);
-        objectMapper.writeValue(resp.getWriter(), page);
     }
 
     @Override

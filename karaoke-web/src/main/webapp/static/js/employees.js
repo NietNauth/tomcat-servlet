@@ -8,6 +8,7 @@ function initEmployeePage() {
     document.getElementById("open-create").addEventListener("click", openCreateDialog);
     document.getElementById("cancel-create").addEventListener("click", () => document.getElementById("create-dialog").close());
     document.getElementById("create-form").addEventListener("submit", createEmployee);
+    document.getElementById("close-detail").addEventListener("click", () => document.getElementById("detail-dialog").close());
     loadEmployees(1);
 }
 
@@ -96,6 +97,34 @@ async function deleteEmployee(employee) {
     }
 }
 
+async function viewEmployee(code) {
+    const loading = document.getElementById("detail-loading");
+    const body = document.getElementById("detail-body");
+    const errorBox = document.getElementById("detail-error");
+    loading.hidden = false;
+    body.hidden = true;
+    errorBox.hidden = true;
+    document.getElementById("detail-dialog").showModal();
+    try {
+        const response = await fetch("api/employees?code=" + encodeURIComponent(code));
+        if (!response.ok) {
+            throw new Error(await readErrorMessage(response));
+        }
+        const employee = await response.json();
+        document.getElementById("detail-code").textContent = employee.code;
+        document.getElementById("detail-name").textContent = employee.name;
+        document.getElementById("detail-phone").textContent = employee.phone;
+        document.getElementById("detail-position").textContent = employee.position;
+        document.getElementById("detail-salary").textContent = moneyFormat.format(employee.salary) + " đ";
+        body.hidden = false;
+    } catch (error) {
+        errorBox.textContent = error.message;
+        errorBox.hidden = false;
+    } finally {
+        loading.hidden = true;
+    }
+}
+
 async function readErrorMessage(response) {
     try {
         const data = await response.json();
@@ -136,6 +165,11 @@ function renderEmployeeTable(data) {
         addCell(tr, moneyFormat.format(employee.salary) + " đ", "num");
         const actionCell = document.createElement("td");
         actionCell.className = "actions";
+        const viewButton = document.createElement("button");
+        viewButton.textContent = "Xem";
+        viewButton.className = "btn btn-sm";
+        viewButton.addEventListener("click", () => viewEmployee(employee.code));
+        actionCell.appendChild(viewButton);
         const editButton = document.createElement("button");
         editButton.textContent = "Sửa";
         editButton.className = "btn btn-sm";

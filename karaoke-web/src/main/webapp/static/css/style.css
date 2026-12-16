@@ -56,8 +56,22 @@ a { color: var(--primary); }
     padding: 0 24px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }
 .brand { color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; }
+.user-box { display: flex; align-items: center; gap: 12px; }
+.user-box form { margin: 0; }
+.user-name { color: #fff; font-size: 14px; }
+.header .btn-logout { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+.header .btn-logout:hover { border-color: #fff; }
+
+/* ---------- Login ---------- */
+.login-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.login-card { width: min(400px, 100%); }
+.login-card h1 { margin: 0 0 4px; }
+.login-card p { margin: 0 0 20px; }
+.login-submit { width: 100%; justify-content: center; }
 
 /* ---------- Layout ---------- */
 .layout { flex: 1; display: flex; }
@@ -201,6 +215,9 @@ input[readonly] { background: var(--bg); color: var(--muted); }
 }
 .dialog::backdrop { background: rgba(15, 12, 30, 0.5); }
 .dialog h2 { margin: 0 0 20px; font-size: 20px; }
+.detail-list { display: grid; grid-template-columns: 140px 1fr; gap: 14px 16px; margin: 0 0 20px; }
+.detail-list dt { color: var(--muted); font-size: 14px; }
+.detail-list dd { margin: 0; font-weight: 500; }
 
 /* ---------- Pagination ---------- */
 .pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
